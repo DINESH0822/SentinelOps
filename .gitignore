@@ -1,0 +1,44 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+
+# Maven & Java
+backend/target/
+**/target/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# Node & Frontend
+frontend/node_modules/
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# IDE & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs & Runtime Data
+logs/
+*.log
+*.tmp
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
