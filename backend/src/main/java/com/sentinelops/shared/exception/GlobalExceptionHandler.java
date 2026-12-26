@@ -9,13 +9,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
- * Central exception handler converting application, validation, and unexpected errors into sanitized responses.
+ * Central exception handler converting application, validation, security, and unexpected errors into sanitized responses.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -25,6 +27,24 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(SentinelOpsException.class)
     public ResponseEntity<ApiResponse<Void>> handleSentinelOpsException(SentinelOpsException ex) {
         return buildError(ex.getStatus(), ex.getErrorCode(), ex.getMessage(), List.of());
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAuthenticationException(AuthenticationException ex) {
+        return buildError(
+                HttpStatus.UNAUTHORIZED,
+                "AUTHENTICATION_REQUIRED",
+                "Authentication is required or credentials are invalid",
+                List.of());
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAccessDenied(AccessDeniedException ex) {
+        return buildError(
+                HttpStatus.FORBIDDEN,
+                "ACCESS_DENIED",
+                "You do not have permission to perform this operation",
+                List.of());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
